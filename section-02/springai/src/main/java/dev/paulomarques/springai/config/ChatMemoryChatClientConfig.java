@@ -2,6 +2,7 @@ package dev.paulomarques.springai.config;
 
 import dev.paulomarques.springai.advisors.TokenUsageAuditAdvisor;
 import dev.paulomarques.springai.rag.PIIMaskingDocumentPostProcessor;
+import org.springframework.ai.chat.cache.semantic.SemanticCacheAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -30,7 +31,8 @@ public class ChatMemoryChatClientConfig {
     public ChatClient chatClient(
             ChatClient.Builder chatClientBuilder,
             ChatMemory chatMemory,
-            RetrievalAugmentationAdvisor retrievalAugmentationAdvisor
+            RetrievalAugmentationAdvisor retrievalAugmentationAdvisor,
+            SemanticCacheAdvisor semanticCacheAdvisor
     ){
         Advisor loggerAdvisor = new SimpleLoggerAdvisor();
         Advisor tokenAdvisor = new TokenUsageAuditAdvisor();
@@ -40,7 +42,8 @@ public class ChatMemoryChatClientConfig {
                         loggerAdvisor,
                         messageChatMemoryAdvisor,
                         tokenAdvisor,
-                        retrievalAugmentationAdvisor))
+                        retrievalAugmentationAdvisor,
+                        semanticCacheAdvisor))
                 .build();
     }
 
